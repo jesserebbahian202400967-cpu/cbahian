@@ -1,5 +1,5 @@
-const express = require('express');
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
 
 const app = express();
 const PORT = 3000;
@@ -8,163 +8,194 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// ===== TEMPORARY DATABASE =====
+// ===== TEMP DATABASE =====
 let tasks = [];
 
-// =====================================================
+// ==================================================
 // GET ALL TASKS
-// =====================================================
-app.get('/api/tasks', (req, res) => {
+// ==================================================
+app.get("/api/tasks", (req, res) => {
   try {
+
     res.status(200).json(tasks);
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch tasks',
+      message: "Failed to fetch tasks"
     });
+
   }
 });
 
-// =====================================================
+// ==================================================
 // GET SINGLE TASK
-// =====================================================
-app.get('/api/tasks/:id', (req, res) => {
+// ==================================================
+app.get("/api/tasks/:id", (req, res) => {
   try {
-    const id = parseInt(req.params.id);
 
-    const task = tasks.find((task) => task.id === id);
+    const id = Number(req.params.id);
+
+    const task = tasks.find(task => task.id === id);
 
     if (!task) {
       return res.status(404).json({
         success: false,
-        message: 'Task not found',
+        message: "Task not found"
       });
     }
 
     res.status(200).json(task);
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: 'Server error',
+      message: "Server error"
     });
+
   }
 });
 
-// =====================================================
+// ==================================================
 // ADD TASK
-// =====================================================
-app.post('/api/tasks', (req, res) => {
+// ==================================================
+app.post("/api/tasks", (req, res) => {
   try {
-    const { text, category } = req.body;
 
-    // Validation
-    if (!text || text.trim() === '') {
+    const body = req.body || {};
+
+    const text = body.text;
+    const category = body.category;
+
+    if (!text || text.trim() === "") {
       return res.status(400).json({
         success: false,
-        message: 'Task text is required',
+        message: "Task text is required"
       });
     }
 
     const newTask = {
       id: Date.now(),
       text: text.trim(),
-      category: category || 'General',
+      category: category || "General",
       completed: false,
-      createdAt: new Date(),
+      createdAt: new Date()
     };
 
     tasks.push(newTask);
 
     res.status(201).json({
       success: true,
-      message: 'Task added successfully',
-      task: newTask,
+      message: "Task added successfully",
+      task: newTask
     });
+
   } catch (error) {
+
+    console.log(error);
+
     res.status(500).json({
       success: false,
-      message: 'Failed to add task',
+      message: "Failed to add task"
     });
+
   }
 });
 
-// =====================================================
+// ==================================================
 // UPDATE TASK
-// =====================================================
-app.put('/api/tasks/:id', (req, res) => {
+// ==================================================
+app.put("/api/tasks/:id", (req, res) => {
   try {
-    const id = parseInt(req.params.id);
 
-    const task = tasks.find((task) => task.id === id);
+    const id = Number(req.params.id);
+
+    const task = tasks.find(task => task.id === id);
 
     if (!task) {
       return res.status(404).json({
         success: false,
-        message: 'Task not found',
+        message: "Task not found"
       });
     }
 
-    const { text, category, completed } = req.body;
+    // SAFE BODY
+    const body = req.body || {};
 
-    // Update fields
-    if (text !== undefined) {
-      task.text = text;
+    // UPDATE TEXT
+    if (body.text !== undefined) {
+      task.text = body.text;
     }
 
-    if (category !== undefined) {
-      task.category = category;
+    // UPDATE CATEGORY
+    if (body.category !== undefined) {
+      task.category = body.category;
     }
 
-    if (completed !== undefined) {
-      task.completed = completed;
+    // UPDATE COMPLETED
+    if (body.completed !== undefined) {
+      task.completed = body.completed;
     }
 
     res.status(200).json({
       success: true,
-      message: 'Task updated successfully',
-      task,
+      message: "Task updated successfully",
+      task
     });
+
   } catch (error) {
+
+    console.log(error);
+
     res.status(500).json({
       success: false,
-      message: 'Failed to update task',
+      message: "Failed to update task"
     });
+
   }
 });
 
-// =====================================================
+// ==================================================
 // DELETE TASK
-// =====================================================
-app.delete('/api/tasks/:id', (req, res) => {
+// ==================================================
+app.delete("/api/tasks/:id", (req, res) => {
   try {
-    const id = parseInt(req.params.id);
 
-    const task = tasks.find((task) => task.id === id);
+    const id = Number(req.params.id);
+
+    const task = tasks.find(task => task.id === id);
 
     if (!task) {
       return res.status(404).json({
         success: false,
-        message: 'Task not found',
+        message: "Task not found"
       });
     }
 
-    tasks = tasks.filter((task) => task.id !== id);
+    tasks = tasks.filter(task => task.id !== id);
 
     res.status(200).json({
       success: true,
-      message: 'Task deleted successfully',
+      message: "Task deleted successfully"
     });
+
   } catch (error) {
+
+    console.log(error);
+
     res.status(500).json({
       success: false,
-      message: 'Failed to delete task',
+      message: "Failed to delete task"
     });
+
   }
 });
 
-// =====================================================
+// ==================================================
 // START SERVER
-// =====================================================
+// ==================================================
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
