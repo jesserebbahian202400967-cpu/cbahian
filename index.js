@@ -53,28 +53,44 @@ app.post("/api/tasks", (req, res) => {
 // ======================================================
 app.put("/api/tasks/:id", (req, res) => {
 
-  const id = Number(req.params.id);
+  try {
 
-  const task = tasks.find(task => task.id === id);
+    // GET ID
+    const id = Number(req.params.id);
 
-  if (!task) {
-    return res.status(404).json({
-      success: false,
-      message: "Task not found"
+    // FIND TASK
+    const task = tasks.find(task => task.id === id);
+
+    // CHECK IF EXISTS
+    if (!task) {
+      return res.status(404).json({
+        success: false,
+        message: "Task not found"
+      });
+    }
+
+    // TOGGLE COMPLETE
+    task.completed = !task.completed;
+
+    // RESPONSE
+    res.status(200).json({
+      success: true,
+      message: "Task updated successfully",
+      task
     });
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+
   }
 
-  // TOGGLE COMPLETE
-  task.completed = !task.completed;
-
-  res.json({
-    success: true,
-    message: "Task status updated",
-    task
-  });
-
 });
-
 // ======================================================
 // DELETE TASK (NO BODY NEEDED)
 // ======================================================
