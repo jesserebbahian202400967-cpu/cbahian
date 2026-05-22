@@ -1,0 +1,203 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+  }
+  
+  body{
+    background:linear-gradient(135deg, #f8f2ff, #fff3e6);
+    display:flex;
+    justify-content:center;
+    padding:40px;
+    min-height:100vh;
+  }
+  
+  .container{
+    width:700px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(128, 0, 128, 0.15);
+    border:2px solid #e0c3fc;
+  }
+  
+  h1{
+    text-align:center;
+    color:#7b2cbf;
+    margin-bottom:20px;
+    font-size:32px;
+  }
+  
+  form{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr auto;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  
+  input,
+  select,
+  button{
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    font-size:14px;
+  }
+  
+  input,
+  select{
+    border:2px solid #d0a2f7;
+    background:white;
+  }
+  
+  input:focus,
+  select:focus{
+    outline:none;
+    border-color:#ff8c00;
+    box-shadow:0 0 5px rgba(255,140,0,0.4);
+  }
+  
+  button{
+    background:linear-gradient(135deg, #7b2cbf, #ff8c00);
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+    font-weight:bold;
+  }
+  
+  button:hover{
+    transform:scale(1.03);
+    opacity:0.95;
+  }
+  
+  #searchInput{
+    width:100%;
+    margin-bottom:15px;
+  }
+  
+  .counter-box{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    background:#f7edff;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #d0a2f7;
+  }
+  
+  .counter-box p{
+    color:#7b2cbf;
+    font-weight:bold;
+  }
+  
+  ul{
+    list-style:none;
+  }
+  
+  li{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    border:2px solid #f0d9ff;
+    box-shadow:0 4px 10px rgba(128,0,128,0.08);
+  }
+  
+  .task-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  
+  .task-text{
+    font-size:16px;
+    font-weight:bold;
+    color:#333;
+  }
+  
+  .completed .task-text{
+    text-decoration:line-through;
+    opacity:0.6;
+  }
+  
+  .category{
+    padding:5px 10px;
+    border-radius:20px;
+    color:white;
+    font-size:12px;
+    margin-left:10px;
+  }
+  
+  .Work{
+    background:#7b2cbf;
+  }
+  
+  .Personal{
+    background:#9d4edd;
+  }
+  
+  .School{
+    background:#ff8c00;
+  }
+  
+  .Health{
+    background:#ff6d00;
+  }
+  
+  .actions{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  
+  .complete-btn{
+    background:#28a745;
+  }
+  
+  .delete-btn{
+    background:#dc3545;
+  }
+  
+  .start-btn{
+    background:#ff8c00;
+  }
+  
+  .pause-btn{
+    background:#7b2cbf;
+  }
+  
+  .reset-btn{
+    background:#6c757d;
+  }
+  
+  .timer{
+    margin-top:10px;
+    font-size:14px;
+    color:#7b2cbf;
+    font-weight:bold;
+  }
+  
+  .notification{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:linear-gradient(135deg, #7b2cbf, #ff8c00);
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    z-index:999;
+  }
+  
+  .hidden{
+    display:none;
+  }
+  
+  .loading{
+    text-align:center;
+    margin-bottom:15px;
+    color:#7b2cbf;
+    font-weight:bold;
+  }

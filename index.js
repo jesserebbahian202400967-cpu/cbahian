@@ -1,14 +1,22 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// ===== MIDDLEWARE =====
 app.use(cors());
 app.use(express.json());
 
-// ===== TEMP DATABASE =====
+app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
 let tasks = [];
 
 // ======================================================
@@ -49,19 +57,16 @@ app.post("/api/tasks", (req, res) => {
 });
 
 // ======================================================
-// COMPLETE TASK (NO BODY NEEDED)
+// COMPLETE TASK
 // ======================================================
 app.put("/api/tasks/:id", (req, res) => {
 
   try {
 
-    // GET ID
     const id = Number(req.params.id);
 
-    // FIND TASK
     const task = tasks.find(task => task.id === id);
 
-    // CHECK IF EXISTS
     if (!task) {
       return res.status(404).json({
         success: false,
@@ -69,10 +74,8 @@ app.put("/api/tasks/:id", (req, res) => {
       });
     }
 
-    // TOGGLE COMPLETE
     task.completed = !task.completed;
 
-    // RESPONSE
     res.status(200).json({
       success: true,
       message: "Task updated successfully",
@@ -91,8 +94,9 @@ app.put("/api/tasks/:id", (req, res) => {
   }
 
 });
+
 // ======================================================
-// DELETE TASK (NO BODY NEEDED)
+// DELETE TASK
 // ======================================================
 app.delete("/api/tasks/:id", (req, res) => {
 
@@ -114,6 +118,13 @@ app.delete("/api/tasks/:id", (req, res) => {
     message: "Task deleted successfully"
   });
 
+});
+
+// ======================================================
+// FRONTEND ROUTE
+// ======================================================
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public",));
 });
 
 // ======================================================

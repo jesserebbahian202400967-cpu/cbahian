@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Task Manager</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Advanced Task Manager</h1>
+
+  <!-- FORM -->
+  <form id="taskForm">
+
+    <input
+      type="text"
+      id="taskInput"
+      placeholder="Enter task..."
+    >
+
+    <select id="categorySelect">
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="School">School</option>
+      <option value="Health">Health</option>
+    </select>
+
+    <input
+      type="number"
+      id="minutesInput"
+      placeholder="Minutes"
+      min="1"
+    >
+
+    <button type="submit">
+      Add
+    </button>
+
+  </form>
+
+  <!-- SEARCH -->
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search tasks..."
+  >
+
+  <!-- FILTER -->
+  <select id="filterCategory">
+    <option value="All">All Categories</option>
+  </select>
+
+  <!-- COUNTERS -->
+  <div class="counter-box">
+    <p>Total: <span id="totalCount">0</span></p>
+    <p>Completed: <span id="completedCount">0</span></p>
+    <p>Pending: <span id="pendingCount">0</span></p>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading" class="loading hidden">
+    Loading...
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div id="notification"></div>
+
+  <!-- TASK LIST -->
+  <ul id="taskList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
